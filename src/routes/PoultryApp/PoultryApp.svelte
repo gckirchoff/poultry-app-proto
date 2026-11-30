@@ -1,34 +1,11 @@
 <script lang="ts">
-	type BirdSpecies = 'chicken' | 'duck' | 'quail' | 'turkey';
-
-	const birdStats = {
-		chicken: {
-			ouncesFeedPerWeek: 35,
-			eggsPerWeek: 5.5,
-			eggWeightOz: 2
-		},
-		duck: {
-			ouncesFeedPerWeek: 38.5,
-			eggsPerWeek: 4.5,
-			eggWeightOz: 3
-		},
-		quail: {
-			ouncesFeedPerWeek: 5.25,
-			eggsPerWeek: 6.5,
-			eggWeightOz: 1.75
-		},
-		turkey: {
-			ouncesFeedPerWeek: 70,
-			eggsPerWeek: 3,
-			eggWeightOz: 3
-		}
-	};
+	import { birdStats, timePeriods, type BirdSpecies } from './constants';
 
 	let newBird = $state({ name: '', species: '', isLaying: false });
 	let birds = $state([
-		// { name: 'Frank', species: 'duck', isLaying: false },
-		{ name: 'Sally', species: 'chicken', isLaying: true }
-		// { name: 'Martha', species: 'turkey', isLaying: true },
+		{ name: 'Frank', species: 'duck', isLaying: false },
+		{ name: 'Sally', species: 'chicken', isLaying: true },
+		{ name: 'Martha', species: 'turkey', isLaying: true }
 	]);
 
 	class PositiveNumber {
@@ -57,25 +34,6 @@
 
 	let costPerDozen = new PositiveNumber(3);
 	let feedCostPerPound = new PositiveNumber(0.5);
-
-	const timePeriods = [
-		{
-			label: 'Daily',
-			converter: (val: number) => val / 7
-		},
-		{
-			label: 'Weekly',
-			converter: (val: number) => val
-		},
-		{
-			label: 'Monthly',
-			converter: (val: number) => (val * 52) / 12
-		},
-		{
-			label: 'Yearly',
-			converter: (val: number) => val * 52
-		}
-	];
 
 	let reportWindow = $state(timePeriods[1]);
 
