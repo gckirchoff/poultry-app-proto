@@ -1,46 +1,26 @@
 <script lang="ts">
 	import BirdForm from './BirdForm';
 	import BirdTable from './BirdTable/BirdTable.svelte';
-	import { defaultNewBird, timePeriods } from './constants';
+	import { timePeriods } from './constants';
 	import Finances from './Finances';
-	import { PositiveNumber } from './logic.svelte';
+	import { Flock, PositiveNumber } from './logic.svelte';
 
-	let newBird = $state(defaultNewBird);
-	let birds = $state([
-		{ name: 'Frank', species: 'duck', isLaying: false },
-		{ name: 'Sally', species: 'chicken', isLaying: true },
-		{ name: 'Martha', species: 'turkey', isLaying: true }
-	]);
-
+	let flock = new Flock();
 	let costPerDozen = new PositiveNumber(3);
 	let feedCostPerPound = new PositiveNumber(0.5);
 
 	let reportWindow = $state(timePeriods[1]);
-
-	const addBird = (
-		event: SubmitEvent & {
-			currentTarget: EventTarget & HTMLFormElement;
-		}
-	) => {
-		event.preventDefault();
-		birds.push(newBird);
-		newBird = defaultNewBird;
-	};
-
-	const removeBird = (birdIndex: number) => {
-		birds.splice(birdIndex, 1);
-	};
 </script>
 
 <div class="container">
 	<section>
-		<BirdForm {addBird} {newBird} />
+		<BirdForm addBird={flock.addBird} newBird={flock.newBird} />
 	</section>
 	<section>
-		<BirdTable {birds} {removeBird} />
+		<BirdTable birds={flock.birds} removeBird={flock.removeBird} />
 	</section>
 	<section>
-		<Finances {birds} {costPerDozen} {feedCostPerPound} {reportWindow} />
+		<Finances birds={flock.birds} {costPerDozen} {feedCostPerPound} {reportWindow} />
 	</section>
 </div>
 
