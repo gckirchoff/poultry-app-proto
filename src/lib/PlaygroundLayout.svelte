@@ -45,27 +45,6 @@
 </svelte:head>
 
 <div class="layout">
-	<nav class="navbar">
-		<div class="nav-left">
-			<a href="/" class="svelte-icon">
-				<img src={favicon} alt="Svelte" width="32" height="32" />
-			</a>
-
-			<p class="title">{title}</p>
-		</div>
-
-		<div class="nav-right">
-			<a {href} class="raised" target="_blank" rel="noopener noreferrer">
-				--to-playground
-				<span aria-hidden="true" style="margin-left:0.25em;">↗</span>
-			</a>
-
-			<button class="raised theme-toggle" onclick={switchTheme} aria-label="Toggle theme">
-				<span class="icon"></span>
-			</button>
-		</div>
-	</nav>
-
 	<main class="content">{@render children()}</main>
 </div>
 
