@@ -1,15 +1,10 @@
 <script lang="ts">
 	import BirdForm from './BirdForm';
 	import BirdTable from './BirdTable/BirdTable.svelte';
-	import { timePeriods } from './constants';
 	import Finances from './Finances';
-	import { Flock, PositiveNumber } from './logic.svelte';
+	import { Flock } from './logic.svelte';
 
 	let flock = new Flock();
-	let costPerDozen = new PositiveNumber(3);
-	let feedCostPerPound = new PositiveNumber(0.5);
-
-	let reportWindow = $state(timePeriods[1]);
 </script>
 
 <div class="container">
@@ -20,7 +15,7 @@
 		<BirdTable birds={flock.birds} removeBird={flock.removeBird} />
 	</section>
 	<section>
-		<Finances birds={flock.birds} {costPerDozen} {feedCostPerPound} {reportWindow} />
+		<Finances birds={flock.birds} />
 	</section>
 </div>
 

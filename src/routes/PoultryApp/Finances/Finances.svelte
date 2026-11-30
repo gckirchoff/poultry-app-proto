@@ -1,9 +1,15 @@
 <script lang="ts">
 	import { timePeriods } from '../constants';
+	import { PositiveNumber } from '../logic.svelte';
 	import { negativeProfitsColor, positiveProfitsColor, type FinancesProps } from './constants';
 	import { calculateFinances, calculateTotalEggs } from './logic';
 
-	let { reportWindow, costPerDozen, feedCostPerPound, birds }: FinancesProps = $props();
+	let { birds }: FinancesProps = $props();
+
+	let costPerDozen = new PositiveNumber(3);
+	let feedCostPerPound = new PositiveNumber(0.5);
+
+	let reportWindow = $state(timePeriods[1]);
 
 	let eggsProduced = $derived(calculateTotalEggs(birds, reportWindow));
 

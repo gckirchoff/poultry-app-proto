@@ -1,10 +1,6 @@
-import type { Bird, ReportWindow } from '../constants';
-import type { PositiveNumber } from '../logic.svelte';
+import type { Bird } from '../constants';
 
 export type FinancesProps = {
-	reportWindow: ReportWindow;
-	costPerDozen: PositiveNumber;
-	feedCostPerPound: PositiveNumber;
 	birds: Bird[];
 };
 
