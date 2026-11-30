@@ -9,6 +9,8 @@ export type EggsProduced = {
 	chickenEggsWorth: number;
 };
 
+export const defaultNewBird = { name: '', species: '', isLaying: false };
+
 export const birdStats = {
 	chicken: {
 		ouncesFeedPerWeek: 35,

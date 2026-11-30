@@ -1,8 +1,13 @@
 <script lang="ts">
-	import { negativeProfitsColor, positiveProfitsColor, timePeriods } from './constants';
+	import {
+		defaultNewBird,
+		negativeProfitsColor,
+		positiveProfitsColor,
+		timePeriods
+	} from './constants';
 	import { calculateFinances, calculateTotalEggs, PositiveNumber } from './logic.svelte';
 
-	let newBird = $state({ name: '', species: '', isLaying: false });
+	let newBird = $state(defaultNewBird);
 	let birds = $state([
 		{ name: 'Frank', species: 'duck', isLaying: false },
 		{ name: 'Sally', species: 'chicken', isLaying: true },
@@ -21,7 +26,7 @@
 	) => {
 		event.preventDefault();
 		birds.push(newBird);
-		newBird = { name: '', species: '', isLaying: false };
+		newBird = defaultNewBird;
 	};
 
 	let buttonDisabled = $derived(newBird.name === '' || newBird.species === '');
