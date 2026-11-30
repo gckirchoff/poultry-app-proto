@@ -1,12 +1,6 @@
 <script lang="ts">
-	import {
-		birdStats,
-		negativeProfitsColor,
-		positiveProfitsColor,
-		timePeriods,
-		type BirdSpecies
-	} from './constants';
-	import { PositiveNumber } from './logic.svelte';
+	import { negativeProfitsColor, positiveProfitsColor, timePeriods } from './constants';
+	import { calculateFinances, calculateTotalEggs, PositiveNumber } from './logic.svelte';
 
 	let newBird = $state({ name: '', species: '', isLaying: false });
 	let birds = $state([
@@ -36,48 +30,11 @@
 		birds.splice(birdIndex, 1);
 	};
 
-	let eggsProduced = $derived.by(() => {
-		const eggs = birds.reduce(
-			(acc, bird) => {
-				if (!bird.isLaying) {
-					return acc;
-				}
-				const stats = birdStats[bird.species as BirdSpecies];
-				const chickenEggEquivalence = stats.eggWeightOz / birdStats.chicken.eggWeightOz;
+	let eggsProduced = $derived(calculateTotalEggs(birds, reportWindow));
 
-				acc.total += reportWindow.converter(stats.eggsPerWeek);
-				acc.chickenEggsWorth += reportWindow.converter(stats.eggsPerWeek * chickenEggEquivalence);
-				return acc;
-			},
-			{ total: 0, chickenEggsWorth: 0 }
-		);
-
-		return eggs;
-	});
-
-	let finances = $derived.by(() => {
-		const dozen = 12;
-		const ouncesPerPound = 16;
-		const dozensOfChickenEggsProduced = eggsProduced.chickenEggsWorth / dozen;
-		const valueOfEggsProduced = dozensOfChickenEggsProduced * costPerDozen.value;
-
-		const totalCosts = birds.reduce((acc, bird) => {
-			const stats = birdStats[bird.species as BirdSpecies];
-			const costPerOunceFeed = feedCostPerPound.value / ouncesPerPound;
-			const birdCosts = reportWindow.converter(costPerOunceFeed * stats.ouncesFeedPerWeek);
-			acc += birdCosts;
-
-			return acc;
-		}, 0);
-
-		const profit = valueOfEggsProduced - totalCosts;
-
-		return {
-			revenue: valueOfEggsProduced,
-			costs: totalCosts,
-			profit
-		};
-	});
+	let finances = $derived(
+		calculateFinances(eggsProduced, costPerDozen, feedCostPerPound, reportWindow, birds)
+	);
 </script>
 
 <div class="container">

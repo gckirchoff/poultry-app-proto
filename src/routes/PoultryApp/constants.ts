@@ -1,4 +1,13 @@
 export type BirdSpecies = 'chicken' | 'duck' | 'quail' | 'turkey';
+export type Bird = { name: string; species: string; isLaying: boolean };
+export type ReportWindow = {
+	label: string;
+	converter: (val: number) => number;
+};
+export type EggsProduced = {
+	total: number;
+	chickenEggsWorth: number;
+};
 
 export const birdStats = {
 	chicken: {
@@ -23,7 +32,7 @@ export const birdStats = {
 	}
 };
 
-export const timePeriods = [
+export const timePeriods: ReportWindow[] = [
 	{
 		label: 'Daily',
 		converter: (val: number) => val / 7
