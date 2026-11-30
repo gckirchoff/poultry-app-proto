@@ -1,6 +1,6 @@
 <script lang="ts">
 	import BirdForm from './BirdForm';
-	import BirdTable from './BirdTable/BirdTable.svelte';
+	import BirdTable from './BirdTable';
 	import Finances from './Finances';
 	import { Flock } from './logic.svelte';
 
