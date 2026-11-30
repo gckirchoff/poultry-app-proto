@@ -1,5 +1,5 @@
 export type BirdSpecies = 'chicken' | 'duck' | 'quail' | 'turkey';
-export type Bird = { name: string; species: string; isLaying: boolean };
+export type Bird = { name: string; species: string; isLaying: boolean; id: string };
 export type ReportWindow = {
 	label: string;
 	converter: (val: number) => number;
@@ -9,7 +9,7 @@ export type EggsProduced = {
 	chickenEggsWorth: number;
 };
 
-export const defaultNewBird = { name: '', species: '', isLaying: false };
+export const defaultNewBird: Bird = { name: '', species: '', isLaying: false, id: '' };
 
 export const birdStats = {
 	chicken: {

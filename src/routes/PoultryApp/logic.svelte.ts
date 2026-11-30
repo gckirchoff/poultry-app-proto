@@ -1,4 +1,4 @@
-import { defaultNewBird } from './constants';
+import { defaultNewBird, type Bird } from './constants';
 
 export class PositiveNumber {
 	#value = $state(0);
@@ -25,11 +25,11 @@ export class PositiveNumber {
 }
 
 export class Flock {
-	newBird = $state(defaultNewBird);
-	birds = $state([
-		{ name: 'Frank', species: 'duck', isLaying: false },
-		{ name: 'Sally', species: 'chicken', isLaying: true },
-		{ name: 'Martha', species: 'turkey', isLaying: true }
+	newBird = $state<Bird>(defaultNewBird);
+	birds = $state<Bird[]>([
+		{ name: 'Frank', species: 'duck', isLaying: false, id: crypto.randomUUID() },
+		{ name: 'Sally', species: 'chicken', isLaying: true, id: crypto.randomUUID() },
+		{ name: 'Martha', species: 'turkey', isLaying: true, id: crypto.randomUUID() }
 	]);
 
 	constructor() {}
@@ -40,6 +40,7 @@ export class Flock {
 		}
 	) => {
 		event.preventDefault();
+		this.newBird.id = crypto.randomUUID();
 		this.birds.push(this.newBird);
 		this.newBird = defaultNewBird;
 	};
