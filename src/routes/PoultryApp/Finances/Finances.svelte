@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { timePeriods } from '../constants';
-	import { calculateFinances, calculateTotalEggs } from '../logic.svelte';
 	import { negativeProfitsColor, positiveProfitsColor, type FinancesProps } from './constants';
+	import { calculateFinances, calculateTotalEggs } from './logic';
 
 	let { reportWindow, costPerDozen, feedCostPerPound, birds }: FinancesProps = $props();
 
