@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	const birdStats = {
 		chicken: {
 			ouncesFeedPerWeek: 35,
@@ -33,7 +33,7 @@
 		#value = $state(0);
 		errorMessage = $state('');
 
-		constructor(initialValue) {
+		constructor(initialValue: number) {
 			if (initialValue !== undefined) {
 				this.#value = initialValue;
 			}
@@ -59,25 +59,29 @@
 	const timePeriods = [
 		{
 			label: 'Daily',
-			converter: (val) => val / 7
+			converter: (val: number) => val / 7
 		},
 		{
 			label: 'Weekly',
-			converter: (val) => val
+			converter: (val: number) => val
 		},
 		{
 			label: 'Monthly',
-			converter: (val) => (val * 52) / 12
+			converter: (val: number) => (val * 52) / 12
 		},
 		{
 			label: 'Yearly',
-			converter: (val) => val * 52
+			converter: (val: number) => val * 52
 		}
 	];
 
 	let reportWindow = $state(timePeriods[1]);
 
-	const handleSubmit = (event) => {
+	const handleSubmit = (
+		event: SubmitEvent & {
+			currentTarget: EventTarget & HTMLFormElement;
+		}
+	) => {
 		event.preventDefault();
 		birds.push(newBird);
 		newBird = { name: '', species: '', isLaying: false };
@@ -85,7 +89,7 @@
 
 	let buttonDisabled = $derived(newBird.name === '' || newBird.species === '');
 
-	const removeBird = (birdIndex) => {
+	const removeBird = (birdIndex: number) => {
 		birds.splice(birdIndex, 1);
 	};
 
