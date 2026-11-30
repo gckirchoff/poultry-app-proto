@@ -1,4 +1,6 @@
 <script lang="ts">
+	type BirdSpecies = 'chicken' | 'duck' | 'quail' | 'turkey';
+
 	const birdStats = {
 		chicken: {
 			ouncesFeedPerWeek: 35,
@@ -99,7 +101,7 @@
 				if (!bird.isLaying) {
 					return acc;
 				}
-				const stats = birdStats[bird.species];
+				const stats = birdStats[bird.species as BirdSpecies];
 				const chickenEggEquivalence = stats.eggWeightOz / birdStats.chicken.eggWeightOz;
 
 				acc.total += reportWindow.converter(stats.eggsPerWeek);
@@ -119,7 +121,7 @@
 		const valueOfEggsProduced = dozensOfChickenEggsProduced * costPerDozen.value;
 
 		const totalCosts = birds.reduce((acc, bird) => {
-			const stats = birdStats[bird.species];
+			const stats = birdStats[bird.species as BirdSpecies];
 			const costPerOunceFeed = feedCostPerPound.value / ouncesPerPound;
 			const birdCosts = reportWindow.converter(costPerOunceFeed * stats.ouncesFeedPerWeek);
 			acc += birdCosts;
