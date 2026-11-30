@@ -1,5 +1,11 @@
 <script lang="ts">
-	import { birdStats, timePeriods, type BirdSpecies } from './constants';
+	import {
+		birdStats,
+		negativeProfitsColor,
+		positiveProfitsColor,
+		timePeriods,
+		type BirdSpecies
+	} from './constants';
 
 	let newBird = $state({ name: '', species: '', isLaying: false });
 	let birds = $state([
@@ -226,7 +232,7 @@
 			</article>
 			<article
 				class="finance-card profit-card"
-				style:--highlight-color={finances.profit < 0 ? '#DC3030AA' : '#5AB45AAA'}
+				style:--highlight-color={finances.profit < 0 ? negativeProfitsColor : positiveProfitsColor}
 			>
 				<h3>Profit</h3>
 				<span class="output">${finances.profit.toFixed(2)}</span>

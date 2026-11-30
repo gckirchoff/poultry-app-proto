@@ -41,3 +41,6 @@ export const timePeriods = [
 		converter: (val: number) => val * 52
 	}
 ];
+
+export const negativeProfitsColor = '#DC3030AA';
+export const positiveProfitsColor = '#5AB45AAA';
