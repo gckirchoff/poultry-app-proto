@@ -1,6 +1,6 @@
 <script>
 	import PlaygroundLayout from '#lib/PlaygroundLayout.svelte';
-	import App from '#lib/playground/App.svelte';
+	import Playground from './Playground';
 </script>
 
 <h1>Welcome to SvelteKit</h1>
@@ -11,4 +11,4 @@
 	to read the documentation
 </p>
 
-<PlaygroundLayout><App /></PlaygroundLayout>
+<PlaygroundLayout><Playground /></PlaygroundLayout>
