@@ -34,12 +34,4 @@
 		border-radius: 14px;
 		padding: 1rem;
 	}
-
-	section :global(.space-between) {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: 1rem;
-	}
 </style>
