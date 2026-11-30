@@ -197,7 +197,7 @@
 				</tr>
 			</thead>
 			<tbody>
-				{#each birds as bird, i}
+				{#each birds as bird, i (i)}
 					<tr>
 						<td>{bird.name}</td>
 						<td>{bird.species}</td>
@@ -222,7 +222,7 @@
 		<div class="space-between">
 			<h2>Financial Summary</h2>
 			<select bind:value={reportWindow}>
-				{#each timePeriods as timePeriod}
+				{#each timePeriods as timePeriod, i (i)}
 					<option value={timePeriod}>{timePeriod.label}</option>
 				{/each}
 			</select>
