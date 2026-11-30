@@ -1,6 +1,6 @@
 <script>
 	import PlaygroundLayout from '#lib/PlaygroundLayout.svelte';
-	import Playground from './Playground';
+	import PoultryApp from './PoultryApp';
 </script>
 
-<PlaygroundLayout><Playground /></PlaygroundLayout>
+<PlaygroundLayout><PoultryApp /></PlaygroundLayout>
