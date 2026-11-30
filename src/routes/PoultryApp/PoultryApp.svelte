@@ -6,6 +6,7 @@
 		timePeriods,
 		type BirdSpecies
 	} from './constants';
+	import { PositiveNumber } from './logic.svelte';
 
 	let newBird = $state({ name: '', species: '', isLaying: false });
 	let birds = $state([
@@ -13,30 +14,6 @@
 		{ name: 'Sally', species: 'chicken', isLaying: true },
 		{ name: 'Martha', species: 'turkey', isLaying: true }
 	]);
-
-	class PositiveNumber {
-		#value = $state(0);
-		errorMessage = $state('');
-
-		constructor(initialValue: number) {
-			if (initialValue !== undefined) {
-				this.#value = initialValue;
-			}
-		}
-
-		get value() {
-			return this.#value;
-		}
-
-		set value(newValue) {
-			this.#value = newValue;
-		}
-
-		validate = () => {
-			const isInvalid = this.#value < 0;
-			this.errorMessage = isInvalid ? 'Number must be positive' : '';
-		};
-	}
 
 	let costPerDozen = new PositiveNumber(3);
 	let feedCostPerPound = new PositiveNumber(0.5);
