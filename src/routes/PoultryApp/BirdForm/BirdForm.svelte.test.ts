@@ -1,4 +1,3 @@
-import { flushSync } from 'svelte';
 import { describe, expect, test, vi } from 'vitest';
 
 import { page } from 'vitest/browser';
