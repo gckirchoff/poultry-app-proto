@@ -1,49 +1,43 @@
 import { flushSync } from 'svelte';
-import { cleanup, render, screen } from '@testing-library/svelte';
-import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
+
+import { page } from 'vitest/browser';
+import { render } from 'vitest-browser-svelte';
 
 import BirdForm from './BirdForm.svelte';
 import { type Bird } from '../constants';
 
 describe('BirdForm Component', () => {
-	afterEach(() => {
-		cleanup();
-	});
-
-	test('Form starts out disabled', () => {
+	test('Form starts out disabled', async () => {
 		const addBird = vi.fn();
-		render(BirdForm, { addBird });
+		await render(BirdForm, { addBird });
 
-		const submitButton = screen.getByRole('button');
+		const submitButton = page.getByRole('button');
 		expect(submitButton).toBeDisabled();
 	});
 
 	test('Can successfully submit a new bird', async () => {
-		const user = userEvent.setup();
 		const mockAddBird = vi.fn();
-		render(BirdForm, { addBird: mockAddBird });
+		await render(BirdForm, { addBird: mockAddBird });
 
 		const testName = 'Test Bird';
 		const testSpecies = 'chicken';
 		const isLaying = true;
 
-		const submitButton = screen.getByRole('button');
-		expect(submitButton).toBeDisabled();
+		const submitButton = page.getByRole('button');
+		await expect.element(submitButton).toBeDisabled();
 
-		const nameInput = screen.getByLabelText(/name/i);
-		await user.type(nameInput, 'Test Bird');
+		const nameInput = page.getByLabelText(/name/i);
+		await nameInput.fill('Test Bird');
 
-		const chickenRadioOption = screen.getByRole('radio', { name: /chicken/i });
-		await user.click(chickenRadioOption);
+		const chickenRadioOption = page.getByRole('radio', { name: /chicken/i });
+		await chickenRadioOption.click();
 
-		const isLayingCheckbox = screen.getByRole('checkbox');
-		await user.click(isLayingCheckbox);
+		const isLayingCheckbox = page.getByRole('checkbox');
+		await isLayingCheckbox.click();
 
-		flushSync();
-
-		expect(submitButton).not.toBeDisabled();
-		await user.click(submitButton);
+		await expect.element(submitButton).not.toBeDisabled();
+		await submitButton.click();
 
 		const submittedBird = mockAddBird.mock.lastCall?.[0] as Bird;
 		expect(submittedBird.name).toBe(testName);
@@ -52,28 +46,29 @@ describe('BirdForm Component', () => {
 	});
 
 	test('Resets form after submit', async () => {
-		const user = userEvent.setup();
 		const mockAddBird = vi.fn();
-		render(BirdForm, { addBird: mockAddBird });
+		await render(BirdForm, { addBird: mockAddBird });
 
-		const nameInput = screen.getByLabelText(/name/i);
-		expect(nameInput).toHaveValue('');
-		await user.type(nameInput, 'Test Bird');
-		expect(nameInput).toHaveValue('Test Bird');
+		const nameInput = page.getByLabelText(/name/i);
+		await expect.element(nameInput).toHaveValue('');
+		await nameInput.fill('Test Bird');
+		await expect.element(nameInput).toHaveValue('Test Bird');
 
-		const chickenRadioOption = screen.getByRole('radio', { name: /chicken/i });
-		await user.click(chickenRadioOption);
-		expect(chickenRadioOption).toBeChecked();
+		const chickenRadioOption = page.getByRole('radio', { name: /chicken/i });
+		await expect.element(chickenRadioOption).not.toBeChecked();
+		await chickenRadioOption.click();
+		await expect.element(chickenRadioOption).toBeChecked();
 
-		const isLayingCheckbox = screen.getByRole('checkbox');
-		await user.click(isLayingCheckbox);
-		expect(isLayingCheckbox).toBeChecked();
+		const isLayingCheckbox = page.getByRole('checkbox');
+		await expect.element(isLayingCheckbox).not.toBeChecked();
+		await isLayingCheckbox.click();
+		await expect.element(isLayingCheckbox).toBeChecked();
 
-		const submitButton = screen.getByRole('button');
-		await user.click(submitButton);
+		const submitButton = page.getByRole('button');
+		await submitButton.click();
 
-		expect(nameInput).toHaveValue('');
-		expect(chickenRadioOption).not.toBeChecked();
-		expect(nameInput).not.toBeChecked();
+		await expect.element(nameInput).toHaveValue('');
+		await expect.element(chickenRadioOption).not.toBeChecked();
+		await expect.element(nameInput).not.toBeChecked();
 	});
 });
