@@ -9,7 +9,7 @@
 
 <div class="container">
 	<section>
-		<BirdForm addBird={flock.addBird} newBird={flock.newBird} />
+		<BirdForm addBird={flock.addBird} />
 	</section>
 	<section>
 		<BirdTable birds={flock.birds} removeBird={flock.removeBird} />

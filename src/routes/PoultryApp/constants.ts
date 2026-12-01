@@ -9,7 +9,8 @@ export type EggsProduced = {
 	chickenEggsWorth: number;
 };
 
-export const defaultNewBird: Bird = { name: '', species: '', isLaying: false, id: '' };
+export type NewBird = Omit<Bird, 'id'>; // * { name: string; species: string; isLaying: boolean }; ! Just no 'id' property
+export const defaultNewBird: NewBird = { name: '', species: '', isLaying: false };
 
 export const birdStats = {
 	chicken: {

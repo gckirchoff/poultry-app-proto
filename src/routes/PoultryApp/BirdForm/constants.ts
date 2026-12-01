@@ -1,10 +1,5 @@
-import type { Bird } from '../constants';
+import type { NewBird } from '../constants';
 
 export type BirdFormProps = {
-	addBird: (
-		event: SubmitEvent & {
-			currentTarget: EventTarget & HTMLFormElement;
-		}
-	) => void;
-	newBird: Bird;
+	addBird: (newBird: NewBird) => void;
 };

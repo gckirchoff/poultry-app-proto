@@ -1,13 +1,26 @@
 <script lang="ts">
+	import { defaultNewBird, type NewBird } from '../constants';
 	import type { BirdFormProps } from './constants';
 
-	let { addBird, newBird }: BirdFormProps = $props();
+	let { addBird }: BirdFormProps = $props();
+
+	let newBird = $state<NewBird>(defaultNewBird);
 
 	let buttonDisabled = $derived(newBird.name === '' || newBird.species === '');
+
+	const onSubmit = (
+		event: SubmitEvent & {
+			currentTarget: EventTarget & HTMLFormElement;
+		}
+	) => {
+		event.preventDefault();
+		addBird(newBird);
+		newBird = defaultNewBird;
+	};
 </script>
 
 <h2>Add Bird</h2>
-<form onsubmit={addBird} class="bird-form">
+<form onsubmit={onSubmit} class="bird-form">
 	<label>
 		Name
 		<input placeholder="Name..." bind:value={newBird.name} />
@@ -44,7 +57,7 @@
 </form>
 
 <style>
-    .bird-form {
+	.bird-form {
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
