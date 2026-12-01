@@ -3,17 +3,13 @@ import { describe, test, expect } from 'vitest';
 import { Flock } from './logic.svelte';
 
 describe('Flock', () => {
-	test('It resets the newBird state to default state after adding a bird', () => {
+	test('Can add a new bird', () => {
 		const flock = new Flock();
 		const startingLength = flock.birds.length;
 
-		flock.newBird.name = 'test bird';
-
-		flock.addBird({ preventDefault: () => {} } as SubmitEvent & {
-			currentTarget: EventTarget & HTMLFormElement;
-		});
+		flock.addBird({ name: 'test-bird', species: 'chicken', isLaying: true });
 
 		expect(flock.birds.length).toBe(startingLength + 1);
-		expect(flock.newBird.name).toBe('');
+		expect(flock.birds.at(-1)?.name).toBe('test-bird');
 	});
 });
