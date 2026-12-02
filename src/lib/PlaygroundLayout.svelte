@@ -1,18 +1,20 @@
 <script lang="ts">
-	import favicon from '#lib/assets/favicon.svg';
+	import type { Snippet } from 'svelte';
 
-	let { children } = $props();
+	// import favicon from '#lib/assets/favicon.svg';
+
+	let { children }: { children: Snippet } = $props();
 	const title = 'Poultry Profit Tracker';
-	const href = 'https://svelte.dev/playground/cd900605ab2f4e7c8db4efa375b853f5?version=5.59.2';
+	// const href = 'https://svelte.dev/playground/cd900605ab2f4e7c8db4efa375b853f5?version=5.59.2';
 	let prefersDark = $state(true);
 	let isDark = $state(true);
 
-	function switchTheme() {
-		const value = isDark ? 'light' : 'dark';
+	// function switchTheme() {
+	// 	const value = isDark ? 'light' : 'dark';
 
-		isDark = value === 'dark';
-		localStorage.setItem('sv:theme', isDark === prefersDark ? 'system' : value);
-	}
+	// 	isDark = value === 'dark';
+	// 	localStorage.setItem('sv:theme', isDark === prefersDark ? 'system' : value);
+	// }
 
 	$effect(() => {
 		document.documentElement.classList.remove('light', 'dark');
